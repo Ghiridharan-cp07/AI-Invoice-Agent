@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review receivables, track overdue invoices, and prepare payment reminders with your AI invoice assistant.">
+  <title>AI Invoice & Payment Recovery Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    <a class="brand" href="#dashboard" aria-label="AI Invoice & Payment Recovery Agent home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span>
+      <span>AI Invoice <span class="brand-secondary">& Payment Recovery Agent</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#dashboard" class="nav-link active" data-view="dashboard" aria-current="page">Dashboard</a>
+      <a href="#invoices" class="nav-link" data-view="invoices">Invoices</a>
+      <a href="#assistant" class="nav-link" data-view="assistant"><span class="sparkle" aria-hidden="true">✧</span> AI Assistant</a>
+    </nav>
+    <span class="workspace-label">Fictional business workspace</span>
+  </header>
+
+  <main id="main" class="workspace">
+    <section id="dashboard-view" class="view" aria-labelledby="dashboard-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">YOUR RECEIVABLES, IN FOCUS</p><h1 id="dashboard-title">A clearer view of your cash flow.</h1><p class="subtitle">Track what’s paid, see what’s due, and make your next move.</p></div>
+        <button id="refresh-dashboard" class="button button-secondary"><span aria-hidden="true">↻</span> Refresh data</button>
+      </div>
+      <div class="section-meta"><span class="data-label">Receivables overview</span><span id="dashboard-date" class="muted">Loading current figures…</span></div>
+      <div id="dashboard-message" class="status-message" role="status" aria-live="polite">Loading your dashboard…</div>
+      <div id="dashboard-content" hidden>
+        <div class="kpi-grid">
+          <article class="kpi-card"><span class="kpi-icon icon-blue" aria-hidden="true">▤</span><h2>Total invoices</h2><p class="kpi-value" id="total-invoices">—</p><p class="kpi-note">Across your customer accounts</p></article>
+          <article class="kpi-card"><span class="kpi-icon icon-violet" aria-hidden="true">₹</span><h2>Total outstanding</h2><p class="kpi-value money-value" id="total-outstanding">—</p><p class="kpi-note">Remaining balance to collect</p></article>
+          <article class="kpi-card"><span class="kpi-icon icon-amber" aria-hidden="true">◷</span><h2>Overdue invoices</h2><p class="kpi-value" id="overdue-count">—</p><p class="kpi-note">With a balance past its due date</p></article>
+          <article class="kpi-card"><span class="kpi-icon icon-rose" aria-hidden="true">₹</span><h2>Overdue amount</h2><p class="kpi-value money-value" id="overdue-outstanding">—</p><p class="kpi-note">Outstanding on overdue invoices</p></article>
+          <article class="kpi-card"><span class="kpi-icon icon-green" aria-hidden="true">✓</span><h2>Reminder eligible</h2><p class="kpi-value" id="eligible-count">—</p><p class="kpi-note">Ready for a polite follow-up</p></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel payment-panel">
+            <div class="panel-heading"><div><h2>Payment health</h2><p class="muted">A breakdown of your invoice portfolio</p></div><span class="tag tag-neutral">By invoice count</span></div>
+            <div class="payment-health">
+              <div class="donut-wrap" aria-hidden="true">
+                <svg class="donut" viewBox="0 0 160 160"><circle class="donut-track" cx="80" cy="80" r="62"/><circle id="donut-paid" class="donut-segment paid-segment" cx="80" cy="80" r="62"/><circle id="donut-partial" class="donut-segment partial-segment" cx="80" cy="80" r="62"/><circle id="donut-unpaid" class="donut-segment unpaid-segment" cx="80" cy="80" r="62"/></svg>
+                <div class="donut-label"><strong id="portfolio-count">—</strong><span>invoices</span></div>
+              </div>
+              <dl class="status-breakdown">
+                <div><dt><span class="legend-dot paid-dot"></span> Fully paid</dt><dd id="paid-count">—</dd></div>
+                <div><dt><span class="legend-dot partial-dot"></span> Partially paid</dt><dd id="partial-count">—</dd></div>
+                <div><dt><span class="legend-dot unpaid-dot"></span> Unpaid</dt><dd id="unpaid-count">—</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="focus-panel">
+            <span class="focus-eyebrow">YOUR NEXT STEP</span><span class="focus-sparkle" aria-hidden="true">✧</span>
+            <h2>Turn a follow-up<br>into a conversation.</h2>
+            <p><strong id="focus-eligible">—</strong> invoices are eligible for reminders. Let your assistant help you prepare the right words.</p>
+            <div class="focus-actions"><button class="button button-light" id="review-eligible">Review eligible invoices</button><button class="text-button light-text" data-question="Draft a payment reminder for INV-009.">Ask the assistant</button></div>
+            <span class="focus-footnote">Drafts only. You stay in control.</span>
+          </article>
+        </div>
+        <article class="panel preview-panel">
+          <div class="panel-heading"><div><h2>Overdue at a glance</h2><p class="muted">A first look at invoices that need attention</p></div><button class="text-button" id="view-overdue">View all overdue</button></div>
+          <div id="preview-message" class="status-message" role="status"></div>
+          <div class="table-scroll"><table class="data-table preview-table"><caption class="sr-only">First five overdue invoices</caption><thead><tr><th>Invoice</th><th>Customer</th><th class="numeric">Outstanding</th><th>Overdue</th><th>Reminder</th></tr></thead><tbody id="preview-body"></tbody></table></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="invoices-view" class="view" aria-labelledby="invoices-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">THE DETAILS BEHIND THE BALANCE</p><h1 id="invoices-title">Every invoice, in one place.</h1><p class="subtitle">Find an account, review payments, and see what needs attention.</p></div><span id="invoice-date" class="date-label"></span></div>
+      <article class="panel invoice-panel">
+        <form id="filter-form" class="filter-bar" role="search">
+          <div class="field search-field"><label for="invoice-search">Search invoices</label><input type="search" id="invoice-search" placeholder="Invoice ID or customer name" maxlength="100" autocomplete="off"></div>
+          <div class="field"><label for="status-filter">Payment status</label><select id="status-filter"><option value="">All statuses</option><option value="paid">Fully paid</option><option value="partial">Partially paid</option><option value="unpaid">Unpaid</option></select></div>
+          <div class="field"><label for="attention-filter">Attention</label><select id="attention-filter"><option value="">All invoices</option><option value="overdue">Overdue only</option><option value="eligible">Reminder eligible</option></select></div>
+          <button type="button" id="clear-filters" class="button button-secondary">Clear filters</button>
+        </form>
+        <div id="invoice-message" class="status-message" role="status" aria-live="polite"></div>
+        <div class="table-scroll"><table class="data-table invoice-table"><caption class="sr-only">Invoices and recorded payment balances</caption><thead><tr><th>Invoice</th><th>Customer</th><th class="numeric">Invoice amount</th><th class="numeric">Paid</th><th class="numeric">Outstanding</th><th>Status</th><th>Due date</th><th>Reminder</th></tr></thead><tbody id="invoice-body"></tbody></table></div>
+        <div class="pagination"><span id="page-info" class="muted">Loading invoices…</span><div class="pagination-controls"><button id="previous-page" class="button button-secondary" disabled>Previous</button><span id="page-number" class="page-number"></span><button id="next-page" class="button button-secondary" disabled>Next</button></div></div>
+      </article>
+      <p class="table-hint">Select an invoice ID to inspect its payment history. Open disputes remain visible and block routine reminders.</p>
+    </section>
+
+    <section id="assistant-view" class="view" aria-labelledby="assistant-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">A LITTLE HELP WITH YOUR RECEIVABLES</p><h1 id="assistant-title">Your invoice assistant.</h1><p class="subtitle">Ask in your own words. Get answers grounded in your invoice records.</p></div><button id="new-chat" class="button button-secondary">New conversation</button></div>
+      <div class="assistant-layout">
+        <aside class="assistant-guide panel"><span class="guide-icon" aria-hidden="true">✧</span><h2>Less searching.<br>More clarity.</h2><p class="muted">Check a balance, understand what’s overdue, or prepare a thoughtful follow-up.</p><h3>TRY ASKING</h3><div class="suggestions"><button data-question="What is the payment status of INV-009?">What’s the status of INV-009?</button><button data-question="How much money is outstanding?">How much is outstanding?</button><button data-question="How many invoices are overdue?">How many invoices are overdue?</button><button data-question="Which customers have partially paid?">Who has partially paid?</button><button data-question="Draft a payment reminder for INV-009.">Help me draft a reminder</button></div><p class="guide-note">Reminder drafts are never sent automatically. Invoices with open disputes are protected from routine reminders.</p></aside>
+        <div class="chat-panel panel">
+          <div class="chat-topline"><span class="assistant-avatar" aria-hidden="true">✧</span><div><strong>Invoice assistant</strong><span>Powered by your invoice records</span></div><span class="tag tag-neutral">Drafts only</span></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text"><div class="chat-welcome"><span aria-hidden="true">✧</span><h2>What can I help you recover?</h2><p>Ask about your invoices, payment balances, or your next customer follow-up.</p></div></div>
+          <form id="chat-form" class="chat-composer"><label for="chat-input" class="sr-only">Message the invoice assistant</label><textarea id="chat-input" rows="2" maxlength="2000" placeholder="Ask about an invoice or payment…" required></textarea><div class="composer-bottom"><span id="message-counter" class="muted">0 / 2,000</span><button type="submit" id="send-message" class="button button-primary">Send message <span aria-hidden="true">✧</span></button></div><p class="composer-help">Enter to send · Shift+Enter for a new line</p></form>
+        </div>
+      </div>
+    </section>
+    <footer class="app-footer"><span>AI Invoice & Payment Recovery Agent</span><span>Fictional data · Reminders are drafts only</span></footer>
+  </main>
+
+  <dialog id="invoice-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading"><div><p class="eyebrow">INVOICE DETAILS</p><h2 id="detail-title">Invoice</h2></div><button class="icon-button" id="close-dialog" aria-label="Close invoice details">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

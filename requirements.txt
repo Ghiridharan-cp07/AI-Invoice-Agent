@@ -1,0 +1,13 @@
+# Direct dependencies match pyproject.toml; uv.lock also pins transitive packages.
+agno==2.9.0
+fastapi==0.162.5
+fastmcp==3.4.13
+groq==0.37.1
+guardrails-ai==0.11.0
+jinja2==3.1.6
+openinference-instrumentation-agno==1.2.6
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-sdk==1.45.2
+python-dotenv==1.2.4
+uvicorn==0.54.0
+pytest==9.2.0
